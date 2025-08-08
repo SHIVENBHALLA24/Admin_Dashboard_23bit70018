@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard | 23bit70018</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #222;
+      --card-bg: #f1f1f1;
+      --accent-color: #3498db;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #1e1e2f;
+      --text-color: #f0f0f0;
+      --card-bg: #2e2e3e;
+      --accent-color: #8e44ad;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      grid-template-rows: 60px 1fr;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+      height: 100vh;
+    }
+
+    header {
+      grid-area: header;
+      background-color: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background-color: var(--card-bg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: var(--text-color);
+      padding: 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: var(--accent-color);
+      color: white;
+    }
+
+    main {
+      grid-area: main;
+      padding: 20px;
+      background-color: var(--bg-color);
+      overflow-y: auto;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .theme-toggle {
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main";
+      }
+
+      .sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="dashboard">
+    <header>
+      <h1>Admin Dashboard</h1>
+      <button class="theme-toggle" onclick="toggleTheme()">Switch Theme</button>
+    </header>
+
+    <aside class="sidebar">
+      <h2>Menu</h2>
+      <a href="#">Dashboard</a>
+      <a href="#">Users</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </aside>
+
+    <main>
+      <h2>Welcome, Admin 👨‍💻</h2>
+      <p>Here’s your daily overview:</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>📈 Sales</h3>
+          <p>$5,200</p>
+        </div>
+        <div class="card">
+          <h3>👥 Users</h3>
+          <p>120 Active</p>
+        </div>
+        <div class="card">
+          <h3>📝 Reports</h3>
+          <p>18 New</p>
+        </div>
+        <div class="card">
+          <h3>⚙️ Settings</h3>
+          <p>All Good</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const isDark = body.getAttribute("data-theme") === "dark";
+      body.setAttribute("data-theme", isDark ? "light" : "dark");
+    }
+  </script>
+</body>
+</html>
